@@ -3,7 +3,7 @@
 Sistema de chamados em que o próprio banco direciona cada chamado a um técnico.
 
 ## Regras de distribuição
-1. Somente técnicos com especialidade na categoria, disponíveis e com vaga.
+1. Gerenciamentos técnicos
 2. Entre eles, quem tem a menor carga ponderada (baixa = 1, média = 2, alta = 3).
 3. Empate: maior nível na categoria; depois, rodízio.
 4. Sem vaga, o chamado fica na fila.
@@ -13,12 +13,7 @@ Sistema de chamados em que o próprio banco direciona cada chamado a um técnico
 Modelagem relacional, chaves estrangeiras, restrições CHECK, índices, view, triggers e relatórios de SLA.
 
 ## Como executar
-    python app/server.py
-
-Depois abra http://localhost:8000. A demonstração no terminal continua em `python app/app.py`.
-Para recomeçar os dados, apague `database/helpdesk.db`.
-
-As consultas de relatório estão em `database/consultas.sql`.
+    baixar a pasta e clicar em iniciar
 
 ## Limitações
-A distribuição acontece na abertura e na resolução de chamados. Mudar a disponibilidade de um técnico não redistribui a fila.
+não está vinculado a servidor
