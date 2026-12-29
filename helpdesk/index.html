@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Help Desk SQL</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Unbounded:wght@900&display=swap">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="topo">
+    <header>
+      <a class="marca" href="#"><i aria-hidden="true">?!</i>Help Desk SQL</a>
+      <nav aria-label="Principal">
+        <a href="#resumo">Painel</a>
+        <a href="#t-equipe">Equipe</a>
+        <a href="#t-chamados">Chamados</a>
+      </nav>
+      <button class="pilula" data-novo>Novo chamado</button>
+    </header>
+
+    <div class="hero">
+      <div>
+        <h1>Cada chamado no técnico certo</h1>
+        <p>Abra o chamado e deixe o banco de dados decidir: especialidade, vaga e carga de trabalho são avaliadas na hora.</p>
+      </div>
+      <div class="cena" aria-hidden="true">
+        <div class="tela">
+          <b>Distribuição ao vivo</b>
+          <ul id="ao-vivo"></ul>
+        </div>
+        <span class="bolha um">SQL</span>
+        <span class="bolha dois">✓</span>
+        <span class="bolha tres">⚡</span>
+      </div>
+    </div>
+
+    <div class="chamadas">
+      <button class="grande branco" data-novo>＋ Abrir um chamado</button>
+      <a class="grande roxo" href="#resumo">Ver o painel</a>
+    </div>
+  </div>
+
+  <main>
+    <section class="resumo" id="resumo" aria-label="Resumo"></section>
+
+    <section aria-labelledby="t-equipe">
+      <h2 id="t-equipe">Equipe técnica</h2>
+      <div class="equipe" id="equipe"></div>
+    </section>
+
+    <section aria-labelledby="t-chamados">
+      <div class="barra">
+        <h2 id="t-chamados">Chamados</h2>
+        <input type="search" id="busca" placeholder="Buscar por título ou técnico" aria-label="Buscar">
+      </div>
+      <div class="quadro" id="quadro"></div>
+    </section>
+  </main>
+
+  <dialog id="modal">
+    <form id="form">
+      <h2>Novo chamado</h2>
+      <label>Título <input name="titulo" required maxlength="100"></label>
+      <label>Descrição <textarea name="descricao" required rows="3" maxlength="500"></textarea></label>
+      <label>Solicitante <select name="usuario_id"></select></label>
+      <div class="dupla">
+        <label>Categoria <select name="categoria_id"></select></label>
+        <label>Prioridade
+          <select name="prioridade">
+            <option value="baixa">Baixa</option>
+            <option value="media" selected>Média</option>
+            <option value="alta">Alta</option>
+          </select>
+        </label>
+      </div>
+      <div class="acoes">
+        <button type="button" id="cancelar">Cancelar</button>
+        <button class="primario">Abrir chamado</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="aviso" role="status"></div>
+  <script src="/js/app.js"></script>
+</body>
+</html>
